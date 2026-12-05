@@ -222,40 +222,19 @@
   .c-list small { font-family: "Montserrat", sans-serif; font-size: 11px; letter-spacing: .28em; text-transform: uppercase; color: var(--paper-muted); font-weight: 600; }
   .c-list strong { font-size: 20px; font-weight: 600; transition: color .3s, transform .4s var(--ease); }
   .c-list a:hover strong { color: var(--red); transform: translateX(-6px); }
-  /* Quote form */
+  /* Enquiry form */
   .qf { background: #fff; border-radius: 26px; padding: 40px; box-shadow: 0 1px 0 rgba(0,0,0,.04), 0 30px 60px -30px rgba(0,0,0,.18); align-self: start; }
-  .qf-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 14px; }
-  .qf-head h3 { font-stretch: 118%; font-weight: 800; font-size: 24px; text-transform: uppercase; letter-spacing: -.01em; }
-  .qf-count { font-family: "Montserrat", sans-serif; font-size: 11px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--paper-muted); white-space: nowrap; }
-  .qf-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 32px; }
-  .qf-bar span { height: 4px; border-radius: 4px; background: #e6e3de; overflow: hidden; position: relative; }
-  .qf-bar span::after { content: ""; position: absolute; inset: 0; background: var(--red); transform: scaleX(0); transform-origin: left; transition: transform .5s var(--ease); }
-  .qf-bar span.on::after { transform: none; }
-  .step { display: none; border: 0; min-width: 0; }
-  .step.active { display: block; animation: stepIn .5s var(--ease); }
-  @keyframes stepIn { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: none; } }
-  .step legend { font-size: 15px; color: var(--paper-muted); margin-bottom: 20px; padding: 0; }
+  .qf h3 { font-stretch: 118%; font-weight: 800; font-size: 24px; text-transform: uppercase; letter-spacing: -.01em; }
+  .qf .sub { color: var(--paper-muted); font-size: 15px; margin: 6px 0 28px; }
   [hidden] { display: none !important; }
-
-  .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .tile { position: relative; }
-  .tile input { position: absolute; opacity: 0; pointer-events: none; }
-  .tile label { display: flex; flex-direction: column; gap: 2px; height: 100%; padding: 16px 18px; border: 1.5px solid #e2dfda; border-radius: 14px; cursor: pointer; transition: border-color .25s, background .25s; }
-  .tile label b { font-stretch: 112%; font-weight: 700; font-size: 16px; }
-  .tile label small { font-size: 13px; color: var(--paper-muted); line-height: 1.35; }
-  .tile label:hover { border-color: #bdb8b0; }
-  .tile input:checked + label { border-color: var(--red); background: rgba(190,21,34,.05); box-shadow: inset 0 0 0 1px var(--red); }
-  .tile input:focus-visible + label { outline: 2px solid var(--red); outline-offset: 2px; }
-
   .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 22px; }
-  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px 16px; }
   .field { position: relative; padding-top: 4px; margin-bottom: 18px; min-width: 0; }
-  .field.full, .grid2 > .full { grid-column: 1 / -1; }
-  .field > label, .seg-label { display: block; font-family: "Montserrat", sans-serif; font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--paper-muted); margin-bottom: 4px; }
+  .field.full { grid-column: 1 / -1; }
+  .field > label { display: block; font-family: "Montserrat", sans-serif; font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--paper-muted); margin-bottom: 4px; }
   .field input, .field textarea, .field select { width: 100%; font: inherit; font-size: 17px; color: var(--paper-ink); background: transparent; border: 0; border-bottom: 1px solid rgba(0,0,0,.2); padding: 10px 0; border-radius: 0; outline: none; appearance: none; -webkit-appearance: none; }
   .field input::placeholder, .field textarea::placeholder { color: #a9a6a0; }
   .field select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 4px center; padding-right: 24px; cursor: pointer; }
-  .field textarea { min-height: 96px; resize: vertical; }
+  .field textarea { min-height: 120px; resize: vertical; }
   .field .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--red); transform: scaleX(0); transform-origin: left; transition: transform .5s var(--ease); }
   .field textarea ~ .bar { bottom: 6px; }
   .field input:focus ~ .bar, .field textarea:focus ~ .bar, .field select:focus ~ .bar { transform: scaleX(1); }
@@ -263,32 +242,24 @@
   .field .err-msg { display: none; font-size: 13px; color: var(--red); margin-top: 6px; }
   .field.invalid .err-msg { display: block; }
   .field.invalid .bar { bottom: auto; top: calc(100% - 26px); }
-
-  .seg { display: inline-flex; padding: 4px; border-radius: 100px; background: #f0eeea; gap: 2px; margin: 4px 0 6px; }
-  .seg input { position: absolute; opacity: 0; pointer-events: none; }
-  .seg label { padding: 8px 16px; border-radius: 100px; font-size: 14px; font-weight: 600; cursor: pointer; color: var(--paper-muted); transition: background .25s, color .25s; white-space: nowrap; }
-  .seg input:checked + label { background: var(--paper-ink); color: #fff; }
-  .seg input:focus-visible + label { outline: 2px solid var(--red); outline-offset: 1px; }
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-
-  .qf-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 26px; }
-  .qf-nav .right { display: flex; gap: 10px; margin-left: auto; }
-  .btn-back { white-space: nowrap; background: none; border: 0; font-family: "Montserrat", sans-serif; font-weight: 600; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--paper-muted); cursor: pointer; padding: 12px 0; }
-  .btn-back:hover { color: var(--paper-ink); }
+  .qf-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 10px; }
   .btn-wa { background: transparent; border-color: rgba(0,0,0,.18); color: var(--paper-ink); }
   .btn-wa::before { background: var(--paper-ink); }
   .btn-wa:hover { color: #fff; }
   .btn-wa svg { color: #25d366; }
   .btn[disabled] { opacity: .6; pointer-events: none; }
+  .btn-back { white-space: nowrap; background: none; border: 0; font-family: "Montserrat", sans-serif; font-weight: 600; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--paper-muted); cursor: pointer; padding: 12px 0; }
+  .btn-back:hover { color: var(--paper-ink); }
   .form-note { font-size: 14px; color: var(--paper-muted); margin-top: 14px; }
   .form-note:empty { display: none; }
   .form-note.err { color: var(--red); }
 
   .qf-done { display: none; text-align: center; padding: 20px 0 8px; }
-  .qf.sent .qf-done { display: block; animation: stepIn .5s var(--ease); }
-  .qf.sent form, .qf.sent .qf-head, .qf.sent .qf-bar { display: none; }
+  .qf.sent .qf-done { display: block; animation: fadeUp .5s var(--ease); }
+  .qf.sent form { display: none; }
   .qf-done .tick { width: 72px; height: 72px; border-radius: 50%; background: var(--red); color: #fff; display: grid; place-items: center; margin: 0 auto 22px; }
-  .qf-done h3 { font-stretch: 118%; font-weight: 800; font-size: 28px; text-transform: uppercase; }
+  .qf-done h3 { font-size: 28px; }
   .qf-done p { color: var(--paper-muted); margin: 12px auto 26px; max-width: 400px; }
   .qf-done .actions { display: flex; flex-direction: column; align-items: center; gap: 12px; }
 
@@ -350,17 +321,10 @@
     .card.wide { grid-column: auto; }
     .card { min-height: 260px; padding: 26px; }
     .qf { padding: 26px 20px; border-radius: 20px; margin: 0 -8px; }
-    .tiles { gap: 8px; }
-    .tile label { padding: 14px; }
-    .tile label small { display: none; }
-    .qf-head { flex-direction: column; gap: 6px; }
-    .qf-head h3 { font-size: 22px; }
-    .tile label b { font-size: 15px; }
+    .qf h3 { font-size: 22px; }
     .grid2 { grid-template-columns: 1fr; }
-    .qf-nav { flex-direction: column-reverse; align-items: stretch; }
-    .qf-nav .right { flex-direction: column; margin-left: 0; }
-    .qf-nav .right .btn { justify-content: center; }
-    .btn-back { align-self: center; }
+    .qf-actions { flex-direction: column; }
+    .qf-actions .btn { justify-content: center; }
     .foot-inner { padding: 48px 28px 0; border-radius: 24px; }
     .foot-giant { margin: 40px -28px -4vw; }
     .contact { border-radius: 24px 24px 0 0; }
@@ -650,102 +614,35 @@
       </div>
 
       <div class="qf rv" id="qf">
-        <div class="qf-head"><h3>Request a quote</h3><span class="qf-count" id="qf-count">Step 1 of 3</span></div>
-        <div class="qf-bar" aria-hidden="true"><span class="on"></span><span></span><span></span></div>
-
         <form id="quote-form" novalidate>
-          <!-- Step 1: service -->
-          <fieldset class="step active" data-step="1">
-            <legend>What do you need?</legend>
-            <div class="tiles"><div class="tile"><input type="radio" name="service" id="sv0" value="Part Load" data-label="Service"><label for="sv0"><b>Part Load</b><small>Share space, pay for what you use</small></label></div><div class="tile"><input type="radio" name="service" id="sv1" value="Full Load" data-label="Service"><label for="sv1"><b>Full Load</b><small>A dedicated vehicle</small></label></div><div class="tile"><input type="radio" name="service" id="sv2" value="Consolidation" data-label="Service"><label for="sv2"><b>Consolidation</b><small>Several suppliers, one shipment</small></label></div><div class="tile"><input type="radio" name="service" id="sv3" value="Abnormal Load" data-label="Service"><label for="sv3"><b>Abnormal Load</b><small>Oversized or very heavy</small></label></div><div class="tile"><input type="radio" name="service" id="sv4" value="Cranage" data-label="Service"><label for="sv4"><b>Cranage</b><small>Lifting on or off site</small></label></div><div class="tile"><input type="radio" name="service" id="sv5" value="Rigging" data-label="Service"><label for="sv5"><b>Rigging</b><small>Moving machinery & equipment</small></label></div><div class="tile"><input type="radio" name="service" id="sv6" value="Warehousing" data-label="Service"><label for="sv6"><b>Warehousing</b><small>Storage & handling</small></label></div><div class="tile"><input type="radio" name="service" id="sv7" value="Other" data-label="Service"><label for="sv7"><b>Other</b><small>Something else</small></label></div></div>
-            <p class="form-note err" id="svc-err" hidden>Please choose a service.</p>
-          </fieldset>
-
-          <!-- Step 2: details (groups shown per service) -->
-          <fieldset class="step" data-step="2">
-            <legend id="details-legend">Tell us about the load</legend>
-
-            <div class="grid2" data-for="transport">
-              <div class="field full" style="margin-bottom:6px"><span class="seg-label">Collection from</span><div class="seg" role="radiogroup" aria-label="Collection from type"><input type="radio" name="fromType" id="fromT-port" value="port" checked><label for="fromT-port">Port</label><input type="radio" name="fromType" id="fromT-address" value="address"><label for="fromT-address">Address</label></div></div>
-              <div class="full" data-when="fromType=port"><div class="field"><label for="fromPort">Collection from (port) *</label><select id="fromPort" name="fromPort" data-label="Collection from (port)" data-req><option value="">Select…</option><option>Durban – Container Terminal Pier 1</option><option>Durban – Container Terminal Pier 2</option><option>Durban – Maydon Wharf</option><option>Durban – Point Terminal</option><option>Durban – Car Terminal</option><option>Richards Bay</option><option>Other port (add in notes)</option></select><span class="bar"></span><span class="err-msg">Required</span></div></div>
-              <div class="full" data-when="fromType=address"><div class="field"><label for="fromAddr">Collection from (address) *</label><input id="fromAddr" name="fromAddr" list="places" placeholder="Suburb, town or full address" autocomplete="off" data-label="Collection from (address)" data-req><span class="bar"></span><span class="err-msg">Required</span></div></div>
-              <div class="field full" style="margin-bottom:6px"><span class="seg-label">Deliver to</span><div class="seg" role="radiogroup" aria-label="Deliver to type"><input type="radio" name="toType" id="toT-address" value="address" checked><label for="toT-address">Address</label><input type="radio" name="toType" id="toT-port" value="port"><label for="toT-port">Port</label></div></div>
-              <div class="full" data-when="toType=port"><div class="field"><label for="toPort">Deliver to (port) *</label><select id="toPort" name="toPort" data-label="Deliver to (port)" data-req><option value="">Select…</option><option>Durban – Container Terminal Pier 1</option><option>Durban – Container Terminal Pier 2</option><option>Durban – Maydon Wharf</option><option>Durban – Point Terminal</option><option>Durban – Car Terminal</option><option>Richards Bay</option><option>Other port (add in notes)</option></select><span class="bar"></span><span class="err-msg">Required</span></div></div>
-              <div class="full" data-when="toType=address"><div class="field"><label for="toAddr">Deliver to (address) *</label><input id="toAddr" name="toAddr" list="places" placeholder="Suburb, town or full address" autocomplete="off" data-label="Deliver to (address)" data-req><span class="bar"></span><span class="err-msg">Required</span></div></div>
-              <div class="field"><label for="cargo">Cargo type</label><select id="cargo" name="cargo" data-label="Cargo type"><option value="">Select…</option><option>Palletised goods</option><option>Loose / boxed goods</option><option>Machinery / equipment</option><option>Steel / metal</option><option>Building materials</option><option>Containers</option><option>Vehicles</option><option>Other</option></select><span class="bar"></span></div>
-              <div class="field"><label for="weight">Approx. weight</label><select id="weight" name="weight" data-label="Approx. weight"><option value="">Select…</option><option>Under 1 ton</option><option>1 – 5 tons</option><option>5 – 15 tons</option><option>15 – 34 tons</option><option>Over 34 tons</option><option>Not sure</option></select><span class="bar"></span></div>
-              <div class="field full"><label for="qty">Quantity</label><input id="qty" name="qty" type="text" placeholder="e.g. 6 pallets, 1 x 40ft container" data-label="Quantity" ><span class="bar"></span></div>
-            </div>
-
-            <div data-for="abnormal">
-              <span class="seg-label">Dimensions (metres)</span>
-              <div class="grid3">
-                <div class="field"><label for="len">Length</label><input id="len" name="len" type="number" placeholder="L" data-label="Length" min="0" step="0.1" inputmode="decimal"><span class="bar"></span></div>
-                <div class="field"><label for="wid">Width</label><input id="wid" name="wid" type="number" placeholder="W" data-label="Width" min="0" step="0.1" inputmode="decimal"><span class="bar"></span></div>
-                <div class="field"><label for="hei">Height</label><input id="hei" name="hei" type="number" placeholder="H" data-label="Height" min="0" step="0.1" inputmode="decimal"><span class="bar"></span></div>
-              </div>
-            </div>
-
-            <div class="grid2" data-for="lift">
-              <div class="field full"><label for="site">Site address *</label><input id="site" name="site" list="places" placeholder="Suburb, town or full address" autocomplete="off" data-label="Site address" data-req><span class="bar"></span><span class="err-msg">Required</span></div>
-              <div class="field"><label for="lift">Heaviest lift</label><select id="lift" name="lift" data-label="Heaviest lift"><option value="">Select…</option><option>Under 2 tons</option><option>2 – 10 tons</option><option>10 – 25 tons</option><option>25 – 50 tons</option><option>Over 50 tons</option><option>Not sure</option></select><span class="bar"></span></div>
-              <div class="field"><label for="liftItem">What's being lifted?</label><input id="liftItem" name="liftItem" type="text" placeholder="e.g. generator, transformer" data-label="What's being lifted?" ><span class="bar"></span></div>
-            </div>
-
-            <div class="grid2" data-for="warehouse">
-              <div class="field"><label for="pallets">Volume to store *</label><input id="pallets" name="pallets" type="text" placeholder="e.g. 40 pallets" data-label="Volume to store" data-req ><span class="bar"></span><span class="err-msg">Required</span></div>
-              <div class="field"><label for="whCargo">Cargo type</label><select id="whCargo" name="whCargo" data-label="Cargo type"><option value="">Select…</option><option>Palletised goods</option><option>Loose / boxed goods</option><option>Machinery / equipment</option><option>Steel / metal</option><option>Building materials</option><option>Containers</option><option>Vehicles</option><option>Other</option></select><span class="bar"></span></div>
-              <div class="field"><label for="duration">Storage period</label><select id="duration" name="duration" data-label="Storage period"><option value="">Select…</option><option>Less than 1 month</option><option>1 – 3 months</option><option>3 – 6 months</option><option>6+ months / ongoing</option><option>Not sure</option></select><span class="bar"></span></div>
-              <div class="field"><label for="freq">Stock movements</label><select id="freq" name="freq" data-label="Stock movements"><option value="">Select…</option><option>Once-off in and out</option><option>Weekly movements</option><option>Daily movements</option><option>Not sure</option></select><span class="bar"></span></div>
-            </div>
-
-            <div class="grid2" data-for="all">
-              <div class="field"><label for="date">Preferred date</label><input id="date" name="date" type="date" placeholder="" data-label="Preferred date" ><span class="bar"></span></div>
-              <div class="field full"><label for="details">Anything else we should know?</label><textarea id="details" name="details" placeholder="Site access, special handling, deadlines…" data-label="Notes"></textarea><span class="bar"></span><span class="err-msg">Please describe what you need</span></div>
-            </div>
-          </fieldset>
-
-          <!-- Step 3: contact -->
-          <fieldset class="step" data-step="3">
-            <legend>How can we reach you?</legend>
-            <div class="grid2">
-              <div class="field"><label for="name">Name *</label><input id="name" name="name" type="text" placeholder="" data-label="Name" data-req autocomplete="name"><span class="bar"></span><span class="err-msg">Required</span></div>
-              <div class="field"><label for="phone">Phone *</label><input id="phone" name="phone" type="tel" placeholder="" data-label="Phone" data-req autocomplete="tel"><span class="bar"></span><span class="err-msg">Required</span></div>
-              <div class="field"><label for="company">Company</label><input id="company" name="company" type="text" placeholder="" data-label="Company" autocomplete="organization"><span class="bar"></span></div>
-              <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" placeholder="" data-label="Email" autocomplete="email"><span class="bar"></span></div>
-              <div class="field full"><span class="seg-label">Preferred contact</span>
-                <div class="seg" role="radiogroup" aria-label="Preferred contact">
-                  <input type="radio" name="pref" id="pref-phone" value="Phone call" data-label="Preferred contact" checked><label for="pref-phone">Call</label>
-                  <input type="radio" name="pref" id="pref-wa" value="WhatsApp" data-label="Preferred contact"><label for="pref-wa">WhatsApp</label>
-                  <input type="radio" name="pref" id="pref-email" value="Email" data-label="Preferred contact"><label for="pref-email">Email</label>
-                </div>
-              </div>
-            </div>
-            <div class="hp" aria-hidden="true"><label>Leave empty <input type="checkbox" name="botcheck" tabindex="-1"></label></div>
-          </fieldset>
-
-          <div class="qf-nav">
-            <button type="button" class="btn-back" id="qf-back" hidden>← Back</button>
-            <div class="right">
-              <button type="button" class="btn btn-wa" id="qf-wa" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.8.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4ZM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8Zm8.4-18.2A11.8 11.8 0 0 0 1.7 17.8L0 24l6.3-1.7a11.8 11.8 0 0 0 5.7 1.5c6.5 0 11.8-5.3 11.8-11.8 0-3.2-1.2-6.1-3.4-8.4Z"/></svg> WhatsApp</button>
-              <button type="submit" class="btn btn-red" id="qf-next">Continue <span class="arr"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span></button>
-            </div>
+          <h3>Send us a message</h3>
+          <p class="sub">Tell us what you need and we'll get back to you, usually the same day.</p>
+          <div class="grid2">
+            <div class="field"><label for="name">Name *</label><input id="name" name="name" autocomplete="name" data-label="Name" data-req><span class="bar"></span><span class="err-msg">Please enter your name</span></div>
+            <div class="field"><label for="phone">Phone *</label><input id="phone" name="phone" type="tel" autocomplete="tel" data-label="Phone" data-req><span class="bar"></span><span class="err-msg">Please enter your phone number</span></div>
+            <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" data-label="Email"><span class="bar"></span><span class="err-msg">Please enter a valid email</span></div>
+            <div class="field"><label for="company">Company</label><input id="company" name="company" autocomplete="organization" data-label="Company"><span class="bar"></span></div>
+            <div class="field full"><label for="service">How can we help?</label><select id="service" name="service" data-label="Enquiry about"><option>General enquiry</option><option>Warehousing</option><option>Part Load</option><option>Full Load</option><option>Consolidation</option><option>Abnormal Load</option><option>Cranage</option><option>Rigging</option><option>Other</option></select><span class="bar"></span></div>
+            <div class="field full"><label for="message">Message *</label><textarea id="message" name="message" placeholder="What needs to be moved, stored or lifted? Include where from, where to and when if you know." data-label="Message" data-req></textarea><span class="bar"></span><span class="err-msg">Please tell us what you need</span></div>
+          </div>
+          <div class="hp" aria-hidden="true"><label>Leave empty <input type="checkbox" name="botcheck" tabindex="-1"></label></div>
+          <div class="qf-actions">
+            <button type="button" class="btn btn-wa" id="qf-wa"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.8.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4ZM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8Zm8.4-18.2A11.8 11.8 0 0 0 1.7 17.8L0 24l6.3-1.7a11.8 11.8 0 0 0 5.7 1.5c6.5 0 11.8-5.3 11.8-11.8 0-3.2-1.2-6.1-3.4-8.4Z"/></svg> WhatsApp</button>
+            <button type="submit" class="btn btn-red" id="qf-send">Send message <span class="arr"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span></button>
           </div>
           <p class="form-note" id="form-note" aria-live="polite"></p>
         </form>
 
         <div class="qf-done" id="qf-done" aria-live="polite">
           <div class="tick"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
-          <h3>Request received</h3>
-          <p id="done-msg">Thanks — we'll be in touch shortly. Have photos of the load or site? WhatsApp them to us and we can quote faster.</p>
+          <h3>Message received</h3>
+          <p id="done-msg">Thanks, we'll be in touch shortly. Have photos of the load or site? WhatsApp them to us and we can quote faster.</p>
           <div class="actions">
             <a class="btn btn-wa" id="done-wa" href="#" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.8.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4ZM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8Zm8.4-18.2A11.8 11.8 0 0 0 1.7 17.8L0 24l6.3-1.7a11.8 11.8 0 0 0 5.7 1.5c6.5 0 11.8-5.3 11.8-11.8 0-3.2-1.2-6.1-3.4-8.4Z"/></svg> WhatsApp photos</a>
-            <button type="button" class="btn-back" id="qf-reset">Start a new request</button>
+            <button type="button" class="btn-back" id="qf-reset">Send another message</button>
           </div>
         </div>
       </div>
-
-      <datalist id="places"><option value="Durban CBD"><option value="Durban Harbour"><option value="Prospecton"><option value="Jacobs"><option value="Mobeni"><option value="Clairwood"><option value="Rossburgh"><option value="Isipingo"><option value="Umbogintwini"><option value="Pinetown"><option value="New Germany"><option value="Westmead"><option value="Hammarsdale"><option value="Cato Ridge"><option value="Mount Edgecombe"><option value="Cornubia"><option value="Umhlanga"><option value="Ballito"><option value="Dube TradePort"><option value="Pietermaritzburg"><option value="Richards Bay"><option value="Empangeni"><option value="Newcastle"><option value="Ladysmith"><option value="Port Shepstone"><option value="Johannesburg"><option value="Germiston"><option value="Kempton Park"><option value="Midrand"><option value="Pretoria"><option value="Cape Town"><option value="Gqeberha"><option value="East London"><option value="Bloemfontein"><option value="Polokwane"><option value="Mbombela"></datalist>
     </div>
   </section>
 </main>
@@ -890,164 +787,81 @@
     magnet.style.padding = "30px"; magnet.style.margin = "-30px";
   }
 
-  /* ---------- Quote form ---------- */
+  /* ---------- Enquiry form ---------- */
   const qf = document.getElementById("qf");
   const form = document.getElementById("quote-form");
-  const stepEls = form.querySelectorAll(".step");
-  const bars = qf.querySelectorAll(".qf-bar span");
-  const btnNext = document.getElementById("qf-next");
-  const btnBack = document.getElementById("qf-back");
-  const btnWa = document.getElementById("qf-wa");
+  const btnSend = document.getElementById("qf-send");
   const note = document.getElementById("form-note");
-  const ARROW = btnNext.querySelector(".arr").outerHTML;
-  let step = 1;
+  const SEND_LABEL = btnSend.innerHTML;
 
-  // Which detail groups each service needs
-  const GROUPS = {
-    "Part Load": ["transport"], "Full Load": ["transport"], "Consolidation": ["transport"],
-    "Abnormal Load": ["transport", "abnormal"], "Cranage": ["lift"], "Rigging": ["lift"],
-    "Warehousing": ["warehouse"], "Other": []
-  };
-  const service = () => (form.querySelector('input[name="service"]:checked') || {}).value;
-  const visible = el => !el.closest("[hidden]");
+  const fieldOf = el => el.closest(".field");
+  form.addEventListener("input", e => { const f = fieldOf(e.target); if (f) f.classList.remove("invalid"); });
 
-  function applyService() {
-    const svc = service(), need = GROUPS[svc] || [];
-    form.querySelectorAll("[data-for]").forEach(g => g.hidden = g.dataset.for !== "all" && !need.includes(g.dataset.for));
-    // "Other" has no specific fields, so the notes box becomes required
-    const notes = document.getElementById("details");
-    notes.toggleAttribute("data-req", svc === "Other");
-    notes.closest(".field").querySelector("label").textContent = svc === "Other" ? "What do you need? *" : "Anything else we should know?";
-    document.getElementById("details-legend").textContent = svc ? `${svc}: tell us about the job` : "Tell us about the job";
-    applyToggles();
-  }
-  function applyToggles() {
-    form.querySelectorAll("[data-when]").forEach(el => {
-      const [name, val] = el.dataset.when.split("=");
-      el.hidden = (form.querySelector(`input[name="${name}"]:checked`) || {}).value !== val;
-    });
-  }
-  const clearErr = e => { const f = e.target.closest(".field"); if (f) f.classList.remove("invalid"); };
-  form.addEventListener("input", clearErr);
-  form.addEventListener("change", e => {
-    clearErr(e);
-    if (e.target.name === "service") {
-      applyService();
-      document.getElementById("svc-err").hidden = true;
-      setTimeout(() => go(2), 280);   // advance automatically once a service is picked
-    }
-    if (e.target.name && e.target.name.endsWith("Type")) applyToggles();
-  });
-
-  function validate(n) {
-    if (n === 1) {
-      const ok = !!service();
-      document.getElementById("svc-err").hidden = ok;
-      return ok;
-    }
+  function validate() {
     let first = null;
-    stepEls[n - 1].querySelectorAll("[data-req]").forEach(el => {
-      const bad = visible(el) && !el.value.trim();
-      el.closest(".field").classList.toggle("invalid", bad);
-      if (bad && !first) first = el;
-    });
-    const phone = document.getElementById("phone");
-    if (n === 3 && phone.value.trim() && phone.value.replace(/\D/g, "").length < 9) {
-      phone.closest(".field").classList.add("invalid");
-      phone.closest(".field").querySelector(".err-msg").textContent = "Please enter a valid phone number";
-      first = first || phone;
-    } else {
-      phone.closest(".field").querySelector(".err-msg").textContent = "Required";
-    }
+    const fail = el => { fieldOf(el).classList.add("invalid"); first = first || el; };
+    form.querySelectorAll(".field").forEach(f => f.classList.remove("invalid"));
+    form.querySelectorAll("[data-req]").forEach(el => { if (!el.value.trim()) fail(el); });
+    const phone = form.elements.phone, email = form.elements.email;
+    if (phone.value.trim() && phone.value.replace(/\D/g, "").length < 9) fail(phone);
+    if (email.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) fail(email);
     if (first) first.focus();
     return !first;
   }
 
-  function go(n) {
-    step = n;
-    stepEls.forEach((s, i) => s.classList.toggle("active", i === n - 1));
-    bars.forEach((b, i) => b.classList.toggle("on", i < n));
-    document.getElementById("qf-count").textContent = `Step ${n} of 3`;
-    btnBack.hidden = n === 1;
-    btnWa.hidden = n !== 3;
-    btnNext.innerHTML = (n === 3 ? "Send request " : "Continue ") + ARROW;
-    note.textContent = ""; note.classList.remove("err");
-    const top = qf.getBoundingClientRect().top;
-    if (top < 0) scrollBy({ top: top - 100, behavior: reduce ? "auto" : "smooth" });
-  }
-  btnBack.addEventListener("click", () => go(step - 1));
-
-  // Collect only the fields that apply to this request, in order
-  function summary() {
-    const rows = [];
-    form.querySelectorAll("[data-label]").forEach(el => {
-      if (!visible(el) || (el.type === "radio" && !el.checked)) return;
-      if (["len", "wid", "hei"].includes(el.id)) return;
-      const v = el.value.trim();
-      if (v) rows.push([el.dataset.label, v]);
-    });
-    const dims = ["len", "wid", "hei"].map(id => document.getElementById(id));
-    if (visible(dims[0]) && dims.some(d => d.value)) {
-      const at = rows.findIndex(r => r[0] === "Name");   // keep load details ahead of contact details
-      rows.splice(at < 0 ? rows.length : at, 0, ["Dimensions (L × W × H)", dims.map(d => (d.value || "?") + " m").join(" × ")]);
-    }
-    return rows;
-  }
+  const summary = () => [...form.querySelectorAll("[data-label]")]
+    .map(el => [el.dataset.label, el.value.trim()]).filter(([, v]) => v);
   const asText = rows => rows.map(([k, v]) => `${k}: ${v}`).join("\n");
   const waLink = text => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
 
   function done(msg) {
     if (msg) document.getElementById("done-msg").textContent = msg;
-    document.getElementById("done-wa").href = waLink(`Hi LSA, I've just sent a quote request (${service()}) from your website. Here are some photos:`);
+    document.getElementById("done-wa").href = waLink("Hi LSA, I've just sent you a message from your website. Here are some photos:");
     qf.classList.add("sent");
     qf.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
   }
 
   form.addEventListener("submit", async e => {
     e.preventDefault();
-    if (!validate(step)) return;
-    if (step < 3) return go(step + 1);
-    if (form.botcheck.checked) return;
+    if (!validate() || form.botcheck.checked) return;
 
     const rows = summary();
-    const subject = `Quote request: ${service()} (${form.elements.name.value.trim()})`;
+    const subject = `Website enquiry: ${form.elements.service.value} (${form.elements.name.value.trim()})`;
 
     // No Web3Forms key yet: fall back to the visitor's email app
     if (!WEB3FORMS_KEY || WEB3FORMS_KEY.startsWith("YOUR")) {
       location.href = `mailto:${QUOTE_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(asText(rows))}`;
-      return done("Your email app should have opened with your request, so just press send. Have photos? WhatsApp them to us.");
+      return done("Your email app should have opened with your message, so just press send. Have photos? WhatsApp them to us.");
     }
 
-    btnNext.disabled = true;
-    btnNext.textContent = "Sending…";
+    btnSend.disabled = true;
+    btnSend.textContent = "Sending…";
     try {
       const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ access_key: WEB3FORMS_KEY, subject, from_name: "LSA website", replyto: form.email.value || undefined, ...Object.fromEntries(rows) })
+        body: JSON.stringify({ access_key: WEB3FORMS_KEY, subject, from_name: "LSA website", replyto: form.elements.email.value || undefined, ...Object.fromEntries(rows) })
       });
       const data = await res.json();
       if (!data.success) throw new Error(data.message);
       done();
     } catch (err) {
-      note.innerHTML = `Sorry, that didn't send. Please try again, <a href="${waLink("Hi LSA, I'd like a quote.\n\n" + asText(rows))}" target="_blank" rel="noopener">send it on WhatsApp</a> or call us.`;
+      note.innerHTML = `Sorry, that didn't send. Please try again, <a href="${waLink("Hi LSA,\n\n" + asText(rows))}" target="_blank" rel="noopener">send it on WhatsApp</a> or call us.`;
       note.classList.add("err");
     } finally {
-      btnNext.disabled = false;
-      btnNext.innerHTML = "Send request " + ARROW;
+      btnSend.disabled = false;
+      btnSend.innerHTML = SEND_LABEL;
     }
   });
 
-  btnWa.addEventListener("click", () => {
-    if (!validate(3)) return;
-    window.open(waLink(`Hi LSA, I'd like a quote.\n\n${asText(summary())}`), "_blank", "noopener");
+  document.getElementById("qf-wa").addEventListener("click", () => {
+    const rows = summary();
+    window.open(waLink(rows.length ? `Hi LSA,\n\n${asText(rows)}` : "Hi LSA, I'd like to enquire about "), "_blank", "noopener");
   });
 
   document.getElementById("qf-reset").addEventListener("click", () => {
-    form.reset(); qf.classList.remove("sent"); applyService(); go(1);
+    form.reset(); note.textContent = ""; qf.classList.remove("sent");
   });
-
-  applyService();
 </script>
 </body>
 </html>
