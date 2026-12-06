@@ -3,6 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-5LXJJ2RZ');</script>
+<!-- End Google Tag Manager -->
 <title>LSA – Logistical Solutions Africa | Transport, Warehousing &amp; Cranage, Durban</title>
 <meta name="description" content="Logistical Solutions Africa (LSA) is an owner-run Durban logistics company offering warehousing, part loads, full loads, consolidations, abnormal loads, cranage and rigging.">
 <meta name="theme-color" content="#0b0b0d">
@@ -372,6 +379,10 @@
 </style>
 </head>
 <body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5LXJJ2RZ"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
 
 <!-- Search this file for "TODO" to find contact details that still need to be filled in. -->
 
@@ -687,6 +698,20 @@
   const WHATSAPP_NUMBER = "27810313483";
 
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* Analytics: lead events for Google Tag Manager (no personal details are sent) */
+  window.dataLayer = window.dataLayer || [];
+  const track = (event, params = {}) => dataLayer.push({ event, ...params });
+  const placeOf = el =>
+    el.closest("#mbar") ? "mobile_bar" : el.closest("#qf") ? "enquiry_form" : el.closest("header") ? "header" :
+    el.closest("footer") ? "footer" : el.closest(".contact") ? "contact_section" : "page";
+  document.addEventListener("click", e => {
+    const el = e.target.closest('a[href^="tel:"], a[href^="mailto:"], a[href*="wa.me"], #qf-wa');
+    if (!el) return;
+    const href = el.getAttribute("href") || "";
+    const event = href.startsWith("tel:") ? "phone_click" : href.startsWith("mailto:") ? "email_click" : "whatsapp_click";
+    track(event, { link_location: placeOf(el) });
+  });
   document.getElementById("year").textContent = new Date().getFullYear();
 
   /* Mobile menu */
@@ -830,6 +855,7 @@
 
     // No Web3Forms key yet: fall back to the visitor's email app
     if (!WEB3FORMS_KEY || WEB3FORMS_KEY.startsWith("YOUR")) {
+      track("generate_lead", { form_name: "enquiry", enquiry_type: form.elements.service.value, submit_method: "email_app" });
       location.href = `mailto:${QUOTE_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(asText(rows))}`;
       return done("Your email app should have opened with your message, so just press send. Have photos? WhatsApp them to us.");
     }
@@ -844,6 +870,7 @@
       });
       const data = await res.json();
       if (!data.success) throw new Error(data.message);
+      track("generate_lead", { form_name: "enquiry", enquiry_type: form.elements.service.value, submit_method: "web3forms" });
       done();
     } catch (err) {
       note.innerHTML = `Sorry, that didn't send. Please try again, <a href="${waLink("Hi LSA,\n\n" + asText(rows))}" target="_blank" rel="noopener">send it on WhatsApp</a> or call us.`;
